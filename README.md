@@ -61,9 +61,10 @@ The 2023 version worked for a demo but wasn't something I'd want anyone to run:
 
 | Problem | Fix |
 | --- | --- |
-| The MongoDB connection string, password included, was committed in `server/index.js` | Moved to environment variables (`server/.env.example`). The password has been rotated |
-| Any request could read or edit any user. The server trusted whatever user ID the client sent | JWT auth on every route. The user ID comes from the token, not the request |
-| Passwords were compared in a way that didn't protect accounts well, and errors revealed whether an email existed | bcrypt, plus the same error for an unknown email and a wrong password |
+| The MongoDB connection string, password included, was committed in `server/index.js` | Moved to environment variables (`server/.env.example`). The old one is still in early commits, so it's treated as leaked and has to be rotated |
+| Tokens were signed with the user's own email as the secret (so anyone could forge one) and carried the whole user record, password hash included | Tokens are signed with a server secret and carry only the user ID |
+| No route checked the token. Any request could read or edit any user by passing their ID, and `/user` and `/gendered-users` returned full records with emails and password hashes | Every route except signup and login needs a token, the user ID comes from it, and only public profile fields are ever returned |
+| Logging in with an unknown email crashed the handler and left the request hanging | Same 400 for an unknown email and a wrong password |
 | You could message anyone, matched or not | Messages are only allowed between mutual matches (403 otherwise) |
 | Hobbies never saved because the form wrote to `hoobies` | Fixed as part of the rewrite |
 | Create React App + `react-tinder-card` locked the client to React 17, with Tinder branding | Rebuilt on Vite + React 18 with our own name-tag design |
