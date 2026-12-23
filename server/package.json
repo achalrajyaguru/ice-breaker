@@ -1,22 +1,29 @@
 {
-  "name": "server",
+  "name": "ice-breaker-server",
   "version": "1.0.0",
-  "description": "",
+  "description": "Ice Breaker API: Express + MongoDB",
   "main": "index.js",
   "scripts": {
-    "start:backend": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "node --test"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "bcrypt": "^5.0.1",
-    "cors": "^2.8.5",
-    "dotenv": "^16.0.0",
-    "express": "^4.17.3",
-    "jsonwebtoken": "^8.5.1",
-    "mongodb": "^4.4.0",
-    "nodemon": "^2.0.15",
-    "uuid": "^8.3.2"
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^6.22.0",
+    "uuid": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.4.3",
+    "nodemon": "^3.1.14"
   }
 }
