@@ -5,7 +5,7 @@ name: Deploy demo to Pages
 on:
   push:
     branches: [main]
-    paths: [client/**, .github/workflows/pages.yml]
+    paths: [client/**, shared/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
