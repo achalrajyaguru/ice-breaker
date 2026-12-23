@@ -1,51 +1,53 @@
 // Small pure helpers, kept apart from Express so they can be tested.
+const { ageFrom } = require("../shared/schedule.mjs");
 
-// Fields a user may see about someone else. Never the email or password hash.
-const PUBLIC_FIELDS = ["user_id", "first_name", "major", "hobbies", "about", "url", "building", "hours"];
-
-function publicProfile(user) {
+// What you see about yourself. Other people get personView() from the shared
+// schedule module instead, which never includes your timetable.
+function ownProfile(user, sections) {
   if (!user) return null;
-  return Object.fromEntries(PUBLIC_FIELDS.filter((k) => k in user).map((k) => [k, user[k]]));
+  return {
+    user_id: user.user_id,
+    email: user.email,
+    first_name: user.first_name || "",
+    dob: user.dob || "",
+    age: user.dob ? ageFrom(user.dob) : null,
+    major: user.major || "",
+    interests: user.interests || [],
+    about: user.about || "",
+    from_roster: Boolean(user.from_roster),
+    // True once they've checked their tag and classes; until then the app shows onboarding.
+    onboarded: Boolean(user.onboarded),
+    classes: sections,
+  };
 }
 
-// hours is [startHour, endHour) on a 24h clock, e.g. [10, 14].
-function validHours(hours) {
-  return (
-    Array.isArray(hours) &&
-    hours.length === 2 &&
-    hours.every((h) => Number.isInteger(h) && h >= 6 && h <= 23) &&
-    hours[0] < hours[1]
-  );
-}
-
-function hoursOverlap(a, b) {
-  return Math.max(0, Math.min(a[1], b[1]) - Math.max(a[0], b[0]));
-}
-
-const BUILDINGS = ["engineering", "science"];
-
-// Checks and normalises a profile from a request body. Returns { profile } or { error }.
-function cleanProfile(body) {
+// Checks and normalises a profile from a request body. `knownSections` is the
+// set of section ids in the catalog. Returns { profile } or { error }.
+function cleanProfile(body, knownSections) {
   const first_name = String(body.first_name || "").trim().slice(0, 40);
   if (!first_name) return { error: "First name is required" };
-  if (!BUILDINGS.includes(body.building)) return { error: "Pick a building" };
-  const hours = (body.hours || []).map(Number);
-  if (!validHours(hours)) return { error: "Pick when you're on campus" };
-  const hobbies = (Array.isArray(body.hobbies) ? body.hobbies : String(body.hobbies || "").split(","))
-    .map((h) => String(h).trim().toLowerCase())
+  const dob = String(body.dob || "");
+  const age = /^\d{4}-\d\d-\d\d$/.test(dob) ? ageFrom(dob) : null;
+  if (age === null || age < 16 || age > 100) return { error: "Enter a real date of birth" };
+  const section_ids = [...new Set((Array.isArray(body.section_ids) ? body.section_ids : []).map(String))];
+  if (!section_ids.length) return { error: "Add at least one class" };
+  if (section_ids.length > 8 || !section_ids.every((id) => knownSections.has(id)))
+    return { error: "One of those classes isn't in the schedule" };
+  const interests = (Array.isArray(body.interests) ? body.interests : String(body.interests || "").split(","))
+    .map((h) => String(h).trim().toLowerCase().slice(0, 30))
     .filter(Boolean)
     .slice(0, 8);
   return {
     profile: {
       first_name,
+      dob,
       major: String(body.major || "").trim().slice(0, 60),
-      hobbies,
+      interests,
       about: String(body.about || "").trim().slice(0, 280),
-      url: /^https:\/\//.test(body.url || "") ? body.url : "",
-      building: body.building,
-      hours,
+      section_ids,
+      onboarded: true,
     },
   };
 }
 
-module.exports = { publicProfile, validHours, hoursOverlap, cleanProfile, BUILDINGS };
+module.exports = { ownProfile, cleanProfile };
