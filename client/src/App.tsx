@@ -116,7 +116,7 @@ export default function App() {
 
   return (
     <div className={`page app${view.name === 'you' ? ' page-wide' : ''}`}>
-      <Masthead where={`${me.classes.length} classes · ${TERM}`} />
+      <Masthead where={<>{me.classes.length} classes<span className="where-term"> · {TERM}</span></>} />
       {error && (
         <p className="error" role="alert">
           {error} <button className="link" onClick={() => setError('')}>Dismiss</button>
@@ -191,10 +191,14 @@ export default function App() {
   )
 }
 
-function Masthead({ where, action }: { where?: string; action?: React.ReactNode }) {
+function Masthead({ where, action }: { where?: React.ReactNode; action?: React.ReactNode }) {
   return (
     <header className="masthead">
-      <span className="brand">Ice Breaker</span>
+      {/* The logo is a tiny name tag: the app wearing its own sticker. */}
+      <span className="logo" role="img" aria-label="Ice Breaker">
+        <span className="logo-band" aria-hidden="true">HELLO</span>
+        <span className="logo-name marker" aria-hidden="true">Ice Breaker</span>
+      </span>
       {where && <span className="where">{where}</span>}
       {action}
     </header>
