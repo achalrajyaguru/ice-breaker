@@ -1,52 +1,62 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from './api'
-import type { NewProfile, Profile } from './api/types'
-import { BUILDINGS } from './api/types'
-import { rank, formatHours } from './lib/match'
+import { SAMPLE_EMAILS, TERM } from './api/demo'
+import type { Me, Person, Section } from './api/types'
 import { SwipeDeck } from './components/SwipeDeck'
-import { WriteTag } from './screens/WriteTag'
-import { Login } from './screens/Login'
+import { WeekView } from './components/WeekView'
+import { Welcome } from './screens/Welcome'
+import { Profile } from './screens/Profile'
 import { MatchMoment } from './screens/MatchMoment'
 import { Matches } from './screens/Matches'
 import { Chat } from './screens/Chat'
 
-type View = { name: 'meet' } | { name: 'people' } | { name: 'chat'; with: Profile } | { name: 'you' }
+type View = { name: 'meet' } | { name: 'people' } | { name: 'chat'; with: Person } | { name: 'you' }
+const TABS = [
+  ['meet', 'Meet'],
+  ['people', 'Your people'],
+  ['you', 'Your tag'],
+] as const
 
 export default function App() {
-  const [me, setMe] = useState<Profile | null | undefined>(undefined) // undefined = still loading
-  const [loggingIn, setLoggingIn] = useState(false)
+  const [me, setMe] = useState<Me | null | undefined>(undefined) // undefined = still loading
+  const [catalog, setCatalog] = useState<Section[]>([])
   const [view, setView] = useState<View>({ name: 'meet' })
-  const [people, setPeople] = useState<Profile[]>([])
-  const [matches, setMatches] = useState<Profile[]>([])
-  const [moment, setMoment] = useState<Profile | null>(null)
+  const [people, setPeople] = useState<Person[] | null>(null) // null = loading
+  const [matches, setMatches] = useState<Person[]>([])
+  const [moment, setMoment] = useState<Person | null>(null)
   const [error, setError] = useState('')
 
-  const refresh = useCallback(async (who: Profile) => {
+  const refresh = useCallback(async () => {
     try {
       const [p, m] = await Promise.all([api.people(), api.matches()])
-      setPeople(rank(who, p))
+      setPeople(p)
       setMatches(m)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load people')
     }
   }, [])
 
+  // Every screen change starts at the top, like a page change would.
+  useEffect(() => {
+    window.scrollTo?.(0, 0)
+  }, [view.name, me?.onboarded])
+
   useEffect(() => {
     api.me().then((m) => {
       setMe(m)
-      if (m) refresh(m)
+      if (m?.onboarded) refresh()
     })
+    api.classes().then(setCatalog).catch(() => setError('Could not load the class schedule'))
   }, [refresh])
 
-  const start = async (profile: NewProfile, login?: { email: string; password: string }) => {
-    const m = await api.signup(profile, login)
+  const signedIn = (m: Me) => {
     setMe(m)
     setView({ name: 'meet' })
-    await refresh(m)
+    if (m.onboarded) refresh()
   }
 
-  const swipe = async (person: Profile, liked: boolean) => {
-    setPeople((prev) => prev.filter((p) => p.user_id !== person.user_id))
+  const swipe = async (person: Person, liked: boolean) => {
+    setPeople((prev) => prev?.filter((p) => p.user_id !== person.user_id) ?? null)
     try {
       const result = await api.swipe(person.user_id, liked)
       if (result.matched && result.person) {
@@ -58,90 +68,108 @@ export default function App() {
     }
   }
 
-  if (me === undefined) return <div className="page" />
+  const logout = () => {
+    api.logout()
+    setMe(null)
+    setPeople(null)
+    setMatches([])
+    setView({ name: 'meet' })
+  }
+
+  if (me === undefined) return <div className="page"><Masthead /></div>
 
   if (!me) {
     return (
-      <div className="page">
+      <div className="page page-wide">
         <Masthead />
-        {loggingIn ? (
-          <Login
-            onBack={() => setLoggingIn(false)}
-            onLogin={async (email, password) => {
-              const m = await api.login(email, password)
-              setMe(m)
-              await refresh(m)
-            }}
-          />
-        ) : (
-          <>
-            <p className="pitch">Meet people who are in the same building as you, at the same time.</p>
-            <WriteTag demo={api.demo} submitLabel="Start meeting people" onSubmit={start} onLogin={api.demo ? undefined : () => setLoggingIn(true)} />
-          </>
-        )}
+        <Welcome
+          demo={api.demo}
+          sampleEmails={SAMPLE_EMAILS}
+          onSignup={async (e, p) => signedIn(await api.signup(e, p))}
+          onLogin={async (e, p) => signedIn(await api.login(e, p))}
+        />
         <DemoNote />
       </div>
     )
   }
 
+  const saveProfile = async (input: Parameters<typeof api.updateMe>[0]) => {
+    const m = await api.updateMe(input)
+    setMe(m)
+    setPeople(null)
+    setView({ name: 'meet' })
+    await refresh()
+  }
+
+  if (!me.onboarded) {
+    return (
+      <div className="page page-wide">
+        <Masthead action={<button className="link" onClick={logout}>Log out</button>} />
+        <h1 className="screen-title">Check your tag</h1>
+        <Profile me={me} catalog={catalog} term={TERM} submitLabel="Start meeting people" onSave={saveProfile} />
+        <DemoNote />
+      </div>
+    )
+  }
+
+  const top = people?.[0]
+
   return (
-    <div className="page app">
-      <Masthead where={`${BUILDINGS[me.building].replace(' Building', '')} · ${formatHours(me.hours)}`} />
-      {error && <p className="error" role="alert" onClick={() => setError('')}>{error}</p>}
+    <div className={`page app${view.name === 'you' ? ' page-wide' : ''}`}>
+      <Masthead where={`${me.classes.length} classes · ${TERM}`} />
+      {error && (
+        <p className="error" role="alert">
+          {error} <button className="link" onClick={() => setError('')}>Dismiss</button>
+        </p>
+      )}
 
       <main className="main">
-        {view.name === 'meet' &&
-          (people.length ? (
-            <SwipeDeck me={me} people={people} onSwipe={swipe} />
-          ) : (
-            <div className="empty">
-              <p className="marker empty-title">That's everyone for now</p>
-              <p>Everyone in the {BUILDINGS[me.building]} during your hours has seen your tag. Try different hours on your tag, or check your people.</p>
-              <button className="pill pill-dark" onClick={() => setView({ name: 'people' })}>See your people ({matches.length})</button>
+        {view.name === 'meet' && (
+          <div className="meet">
+            <div className="meet-deck">
+              {people === null ? (
+                <p className="loading">Lining up schedules…</p>
+              ) : people.length ? (
+                <SwipeDeck people={people} onSwipe={swipe} />
+              ) : (
+                <div className="empty">
+                  <p className="marker empty-title">That's everyone for now</p>
+                  <p>You've seen everyone who's on campus when you are. Add a class to meet more people, or check your matches.</p>
+                  <button className="pill pill-dark" onClick={() => setView({ name: 'people' })}>Your people ({matches.length})</button>
+                </div>
+              )}
             </div>
-          ))}
+            {/* Wide screens: your week next to the deck, with free time shared with the top tag in red. */}
+            <aside className="meet-aside">
+              <h2 className="section-title">Your week{top && <span> · free with {top.first_name}</span>}</h2>
+              <WeekView classes={me.classes} free={top?.free} label={top ? `Your week, with free time shared with ${top.first_name}` : 'Your week'} />
+            </aside>
+          </div>
+        )}
         {view.name === 'people' && <Matches matches={matches} onOpen={(p) => setView({ name: 'chat', with: p })} />}
         {view.name === 'chat' && <Chat me={me} person={view.with} onBack={() => setView({ name: 'people' })} />}
         {view.name === 'you' && (
           <section>
-            <h1 className="screen-title">Your tag</h1>
-            <WriteTag
-              initial={me}
-              demo
-              submitLabel="Save my tag"
-              onSubmit={async (p) => {
-                const m = await api.updateMe(p)
-                setMe(m)
-                await refresh(m)
-                setView({ name: 'meet' })
-              }}
-            />
-            <button
-              className="link"
-              onClick={() => {
-                api.logout()
-                setMe(null)
-                setPeople([])
-                setMatches([])
-              }}
-            >
-              {api.demo ? 'Start the demo over' : 'Log out'}
-            </button>
+            <div className="title-row">
+              <h1 className="screen-title">Your tag</h1>
+              <button className="pill pill-light small" onClick={logout}>Log out</button>
+            </div>
+            <Profile me={me} catalog={catalog} term={TERM} submitLabel="Save" onSave={saveProfile} />
           </section>
         )}
       </main>
 
       {view.name !== 'chat' && (
         <nav className="tabs" aria-label="Sections">
-          {(
-            [
-              ['meet', 'Meet'],
-              ['people', `Your people${matches.length ? ` (${matches.length})` : ''}`],
-              ['you', 'Your tag'],
-            ] as const
-          ).map(([name, label]) => (
-            <button key={name} className={view.name === name ? 'on' : undefined} aria-current={view.name === name ? 'page' : undefined} onClick={() => setView({ name } as View)}>
+          {TABS.map(([name, label]) => (
+            <button
+              key={name}
+              className={view.name === name ? 'on' : undefined}
+              aria-current={view.name === name ? 'page' : undefined}
+              onClick={() => setView({ name } as View)}
+            >
               {label}
+              {name === 'people' && matches.length > 0 && <span className="badge">{matches.length}</span>}
             </button>
           ))}
         </nav>
@@ -163,11 +191,12 @@ export default function App() {
   )
 }
 
-function Masthead({ where }: { where?: string }) {
+function Masthead({ where, action }: { where?: string; action?: React.ReactNode }) {
   return (
     <header className="masthead">
       <span className="brand">Ice Breaker</span>
       {where && <span className="where">{where}</span>}
+      {action}
     </header>
   )
 }
@@ -176,7 +205,7 @@ function DemoNote() {
   if (!api.demo) return null
   return (
     <p className="demo-note">
-      Demo: everyone here is a made-up sample student, and nothing leaves your browser.{' '}
+      Demo: real SJSU {TERM} classes, made-up students. Your account stays in this browser.{' '}
       <a href="https://github.com/achalrajyaguru/ice-breaker">Source</a>
     </p>
   )

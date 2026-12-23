@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Profile } from '../api/types'
+import type { Person } from '../api/types'
 import { NameTag } from './NameTag'
-import { sharedHobbies } from '../lib/match'
+import { Together } from './Together'
 
 interface Props {
-  me: Profile
-  people: Profile[]
-  onSwipe: (person: Profile, liked: boolean) => void
+  people: Person[]
+  onSwipe: (person: Person, liked: boolean) => void
 }
 
 const THRESHOLD = 110 // px of drag that counts as a decision
@@ -14,7 +13,7 @@ const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce
 
 // One tag on top, two peeking underneath. Drag it, use the buttons, or press
 // the arrow keys: all three do the same thing.
-export function SwipeDeck({ me, people, onSwipe }: Props) {
+export function SwipeDeck({ people, onSwipe }: Props) {
   const [dx, setDx] = useState(0)
   const [leaving, setLeaving] = useState<null | 'left' | 'right'>(null)
   const start = useRef<number | null>(null)
@@ -66,7 +65,7 @@ export function SwipeDeck({ me, people, onSwipe }: Props) {
       <div className="stack" aria-live="polite">
         {people.slice(1, 3).map((p, i) => (
           <div key={p.user_id} className={`peek peek-${i + 1}`} aria-hidden="true">
-            <NameTag person={p} />
+            <NameTag name={p.first_name} age={p.age} major={p.major} interests={p.interests} />
           </div>
         ))}
         <div
@@ -78,7 +77,9 @@ export function SwipeDeck({ me, people, onSwipe }: Props) {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
         >
-          <NameTag person={top} shared={sharedHobbies(me, top)} />
+          <NameTag name={top.first_name} age={top.age} major={top.major} interests={top.interests} circled={top.shared_interests} about={top.about}>
+            <Together person={top} />
+          </NameTag>
           {hint && <span className={`stamp stamp-${hint}`}>{hint === 'hi' ? 'say hi' : 'pass'}</span>}
         </div>
       </div>

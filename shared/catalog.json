@@ -1,0 +1,1787 @@
+{
+ "term": "Fall 2026",
+ "source": "https://www.sjsu.edu/classes/schedules/",
+ "sections": [
+  {
+   "id": "ENGL-1A-01",
+   "code": "ENGL 1A",
+   "section": "01",
+   "title": "First Year Writing",
+   "instructor": "Jackson Sides",
+   "building": "DMH",
+   "room": "DMH347",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "ENGL-1A-02",
+   "code": "ENGL 1A",
+   "section": "02",
+   "title": "First Year Writing",
+   "instructor": "Liam Leslie",
+   "building": "BBC",
+   "room": "BBC223",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "ENGL-1A-03",
+   "code": "ENGL 1A",
+   "section": "03",
+   "title": "First Year Writing",
+   "instructor": "Angela Lee",
+   "building": "SH",
+   "room": "SH435",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "COMM-20-03",
+   "code": "COMM 20",
+   "section": "03",
+   "title": "Public Speaking",
+   "instructor": "David Ramos",
+   "building": "BBC",
+   "room": "BBC122",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "COMM-20-04",
+   "code": "COMM 20",
+   "section": "04",
+   "title": "Public Speaking",
+   "instructor": "Kathleen Raiff",
+   "building": "ENG",
+   "room": "ENG301",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "COMM-20-07",
+   "code": "COMM 20",
+   "section": "07",
+   "title": "Public Speaking",
+   "instructor": "Rahmon Pashtunyar",
+   "building": "HGH",
+   "room": "HGH225",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "ENGL-1AF-01",
+   "code": "ENGL 1AF",
+   "section": "01",
+   "title": "First-Year Writing: Stretch English I",
+   "instructor": "Chelsea Criez",
+   "building": "CL",
+   "room": "CL243",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "ENGL-1AF-02",
+   "code": "ENGL 1AF",
+   "section": "02",
+   "title": "First-Year Writing: Stretch English I",
+   "instructor": "Alayna Mills",
+   "building": "CL",
+   "room": "CL308",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "ENGL-1AF-03",
+   "code": "ENGL 1AF",
+   "section": "03",
+   "title": "First-Year Writing: Stretch English I",
+   "instructor": "Yuching Yang",
+   "building": "HGH",
+   "room": "HGH217",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "ENGL-2-01",
+   "code": "ENGL 2",
+   "section": "01",
+   "title": "Critical Thinking and Writing",
+   "instructor": "Peter O'Sullivan",
+   "building": "SH",
+   "room": "SH414",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "ENGL-2-03",
+   "code": "ENGL 2",
+   "section": "03",
+   "title": "Critical Thinking and Writing",
+   "instructor": "Regina Arnold",
+   "building": "ENG",
+   "room": "ENG338",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "ENGL-2-06",
+   "code": "ENGL 2",
+   "section": "06",
+   "title": "Critical Thinking and Writing",
+   "instructor": "Alesya Petty",
+   "building": "HGH",
+   "room": "HGH122",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "MATH-30-01",
+   "code": "MATH 30",
+   "section": "01",
+   "title": "Calculus I",
+   "instructor": "Minh Vu",
+   "building": "MH",
+   "room": "MH323",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "MATH-30-03",
+   "code": "MATH 30",
+   "section": "03",
+   "title": "Calculus I",
+   "instructor": "Olga Kovaleva",
+   "building": "ENG",
+   "room": "ENG232",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "MATH-30-04",
+   "code": "MATH 30",
+   "section": "04",
+   "title": "Calculus I",
+   "instructor": "Medha Bodas",
+   "building": "SH",
+   "room": "SH345",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "MATH-70-01",
+   "code": "MATH 70",
+   "section": "01",
+   "title": "Mathematics for Business",
+   "instructor": "Tuanh Nguyen",
+   "building": "MH",
+   "room": "MH520",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "MATH-70-05",
+   "code": "MATH 70",
+   "section": "05",
+   "title": "Mathematics for Business",
+   "instructor": "Albert Chang",
+   "building": "DH",
+   "room": "DH515",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "MATH-70-06",
+   "code": "MATH 70",
+   "section": "06",
+   "title": "Mathematics for Business",
+   "instructor": "Abera Jiru",
+   "building": "MH",
+   "room": "MH520",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 990,
+   "end": 1065
+  },
+  {
+   "id": "ECON-1B-01",
+   "code": "ECON 1B",
+   "section": "01",
+   "title": "Principles of Economics: Microeconomics",
+   "instructor": "Ninos Malek",
+   "building": "WSQ",
+   "room": "WSQ207",
+   "days": [
+    "Fri"
+   ],
+   "start": 600,
+   "end": 765
+  },
+  {
+   "id": "ECON-1B-04",
+   "code": "ECON 1B",
+   "section": "04",
+   "title": "Principles of Economics: Microeconomics",
+   "instructor": "Isaac Bjorke",
+   "building": "DMH",
+   "room": "DMH166",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "ECON-1B-07",
+   "code": "ECON 1B",
+   "section": "07",
+   "title": "Principles of Economics: Microeconomics",
+   "instructor": "James O'Brien",
+   "building": "BBC",
+   "room": "BBC205",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "ENGL-1B-01",
+   "code": "ENGL 1B",
+   "section": "01",
+   "title": "Argument and Analysis",
+   "instructor": "Rashaan Meneses",
+   "building": "ENG",
+   "room": "ENG338",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "ENGL-1B-02",
+   "code": "ENGL 1B",
+   "section": "02",
+   "title": "Argument and Analysis",
+   "instructor": "Faith Kirk",
+   "building": "HGH",
+   "room": "HGH217",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "ENGL-1B-03",
+   "code": "ENGL 1B",
+   "section": "03",
+   "title": "Argument and Analysis",
+   "instructor": "Adrienne Eastwood",
+   "building": "DMH",
+   "room": "DMH358",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "ECON-1A-02",
+   "code": "ECON 1A",
+   "section": "02",
+   "title": "Principles of Economics: Macroeconomics",
+   "instructor": "Ninh Nguyen",
+   "building": "DMH",
+   "room": "DMH234",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "ECON-1A-04",
+   "code": "ECON 1A",
+   "section": "04",
+   "title": "Principles of Economics: Macroeconomics",
+   "instructor": "Ghislaine Lang",
+   "building": "DMH",
+   "room": "DMH160",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "ECON-1A-08",
+   "code": "ECON 1A",
+   "section": "08",
+   "title": "Principles of Economics: Macroeconomics",
+   "instructor": "Don Crooks",
+   "building": "DMH",
+   "room": "DMH348",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "MATH-32-01",
+   "code": "MATH 32",
+   "section": "01",
+   "title": "Calculus III",
+   "instructor": "John Treuer",
+   "building": "ENG",
+   "room": "ENG303",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "MATH-32-03",
+   "code": "MATH 32",
+   "section": "03",
+   "title": "Calculus III",
+   "instructor": "Anh Nguyen",
+   "building": "DH",
+   "room": "DH515",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 990,
+   "end": 1065
+  },
+  {
+   "id": "MATH-32-05",
+   "code": "MATH 32",
+   "section": "05",
+   "title": "Calculus III",
+   "instructor": "Roy Araiza",
+   "building": "DH",
+   "room": "DH415",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "CS-146-02",
+   "code": "CS 146",
+   "section": "02",
+   "title": "Data Structures and Algorithms",
+   "instructor": "Navrati Saxena",
+   "building": "SCI",
+   "room": "SCI311",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "CS-146-03",
+   "code": "CS 146",
+   "section": "03",
+   "title": "Data Structures and Algorithms",
+   "instructor": "Kostas Tsioutsiouliklis",
+   "building": "DH",
+   "room": "DH450",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "CS-146-04",
+   "code": "CS 146",
+   "section": "04",
+   "title": "Data Structures and Algorithms",
+   "instructor": "Muniba Shaikh",
+   "building": "DH",
+   "room": "DH450",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "DSGN-100W-01",
+   "code": "DSGN 100W",
+   "section": "01",
+   "title": "Writing Workshop: Design",
+   "instructor": "Au-Co Tran",
+   "building": "CL",
+   "room": "CL216",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "DSGN-100W-04",
+   "code": "DSGN 100W",
+   "section": "04",
+   "title": "Writing Workshop: Design",
+   "instructor": "Elizabeth Carroll",
+   "building": "CL",
+   "room": "CL234",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 990,
+   "end": 1065
+  },
+  {
+   "id": "DSGN-100W-05",
+   "code": "DSGN 100W",
+   "section": "05",
+   "title": "Writing Workshop: Design",
+   "instructor": "Leslie Roberts",
+   "building": "ISB",
+   "room": "ISB874",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 660,
+   "end": 735
+  },
+  {
+   "id": "PSYC-1-01",
+   "code": "PSYC 1",
+   "section": "01",
+   "title": "Introduction to Psychology",
+   "instructor": "Patrick Cravalho",
+   "building": "DMH",
+   "room": "DMH149B",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "PSYC-1-02",
+   "code": "PSYC 1",
+   "section": "02",
+   "title": "Introduction to Psychology",
+   "instructor": "Gregory Feist",
+   "building": "MD",
+   "room": "MD101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "PSYC-1-03",
+   "code": "PSYC 1",
+   "section": "03",
+   "title": "Introduction to Psychology",
+   "instructor": "Hannah Suozzi",
+   "building": "DMH",
+   "room": "DMH348",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "CS-22A-01",
+   "code": "CS 22A",
+   "section": "01",
+   "title": "Python for Everyone",
+   "instructor": "Phu Duong",
+   "building": "DH",
+   "room": "DH450",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "CS-22A-02",
+   "code": "CS 22A",
+   "section": "02",
+   "title": "Python for Everyone",
+   "instructor": "Wendy Lee",
+   "building": "MH",
+   "room": "MH422",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "CS-22A-04",
+   "code": "CS 22A",
+   "section": "04",
+   "title": "Python for Everyone",
+   "instructor": "Tahereh Arabghalizi",
+   "building": "DH",
+   "room": "DH450",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "CS-46A-01",
+   "code": "CS 46A",
+   "section": "01",
+   "title": "Introduction to Programming",
+   "instructor": "Ethel Tshukudu",
+   "building": "MH",
+   "room": "MH225",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 990,
+   "end": 1065
+  },
+  {
+   "id": "CS-46A-02",
+   "code": "CS 46A",
+   "section": "02",
+   "title": "Introduction to Programming",
+   "instructor": "Saeedeh Komijani",
+   "building": "SH",
+   "room": "SH435",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "CS-46A-06",
+   "code": "CS 46A",
+   "section": "06",
+   "title": "Introduction to Programming",
+   "instructor": "Tanjila Ahmed",
+   "building": "MH",
+   "room": "MH422",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 990,
+   "end": 1065
+  },
+  {
+   "id": "CS-156-01",
+   "code": "CS 156",
+   "section": "01",
+   "title": "Introduction to Artificial Intelligence",
+   "instructor": "Nagib Hakim",
+   "building": "DH",
+   "room": "DH450",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "CS-156-02",
+   "code": "CS 156",
+   "section": "02",
+   "title": "Introduction to Artificial Intelligence",
+   "instructor": "Maryam Khazaei",
+   "building": "MH",
+   "room": "MH225",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "CS-156-04",
+   "code": "CS 156",
+   "section": "04",
+   "title": "Introduction to Artificial Intelligence",
+   "instructor": "Rula Khayrallah",
+   "building": "DH",
+   "room": "DH450",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "MATH-39-01",
+   "code": "MATH 39",
+   "section": "01",
+   "title": "Linear Algebra I",
+   "instructor": "Patrick Murphy",
+   "building": "HGH",
+   "room": "HGH116",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "MATH-39-03",
+   "code": "MATH 39",
+   "section": "03",
+   "title": "Linear Algebra I",
+   "instructor": "Daniel Brinkman",
+   "building": "CL",
+   "room": "CL111",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "MATH-39-05",
+   "code": "MATH 39",
+   "section": "05",
+   "title": "Linear Algebra I",
+   "instructor": "Medha Bodas",
+   "building": "SH",
+   "room": "SH239",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "PHYS-2B-01",
+   "code": "PHYS 2B",
+   "section": "01",
+   "title": "Fundamentals of Physics",
+   "instructor": "Maxine Shao",
+   "building": "SCI",
+   "room": "SCI142",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "PHYS-2B-03",
+   "code": "PHYS 2B",
+   "section": "03",
+   "title": "Fundamentals of Physics",
+   "instructor": "Annie Chase",
+   "building": "CL",
+   "room": "CL202",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "PHYS-2B-04",
+   "code": "PHYS 2B",
+   "section": "04",
+   "title": "Fundamentals of Physics",
+   "instructor": "Azadeh Shahid Faylienejad",
+   "building": "SCI",
+   "room": "SCI253",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "PHYS-51-01",
+   "code": "PHYS 51",
+   "section": "01",
+   "title": "General Physics II: Electricity and Magnetism",
+   "instructor": "Hilary Hurst",
+   "building": "WSQ",
+   "room": "WSQ109",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "PHYS-51-02",
+   "code": "PHYS 51",
+   "section": "02",
+   "title": "General Physics II: Electricity and Magnetism",
+   "instructor": "Olenka Hubickyj",
+   "building": "SCI",
+   "room": "SCI258",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "PHYS-51-05",
+   "code": "PHYS 51",
+   "section": "05",
+   "title": "General Physics II: Electricity and Magnetism",
+   "instructor": "Gina Quan",
+   "building": "SCI",
+   "room": "SCI253",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "PSYC-18-01",
+   "code": "PSYC 18",
+   "section": "01",
+   "title": "Introduction to Research Methods",
+   "instructor": "Sisi Dong",
+   "building": "BBC",
+   "room": "BBC124",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "PSYC-18-02",
+   "code": "PSYC 18",
+   "section": "02",
+   "title": "Introduction to Research Methods",
+   "instructor": "Amy Nguyen",
+   "building": "DMH",
+   "room": "DMH162",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "PSYC-18-04",
+   "code": "PSYC 18",
+   "section": "04",
+   "title": "Introduction to Research Methods",
+   "instructor": "Cary Feria",
+   "building": "DMH",
+   "room": "DMH162",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "PSYC-190-01",
+   "code": "PSYC 190",
+   "section": "01",
+   "title": "Current Issues Capstone",
+   "instructor": "Simone Lundquist",
+   "building": "DMH",
+   "room": "DMH354",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "PSYC-190-04",
+   "code": "PSYC 190",
+   "section": "04",
+   "title": "Current Issues Capstone",
+   "instructor": "Desia Bacon",
+   "building": "DMH",
+   "room": "DMH354",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "PSYC-190-05",
+   "code": "PSYC 190",
+   "section": "05",
+   "title": "Current Issues Capstone",
+   "instructor": "Jennifer Gregg",
+   "building": "DMH",
+   "room": "DMH167",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "PSYC-191-01",
+   "code": "PSYC 191",
+   "section": "01",
+   "title": "The Psychology of Prejudice",
+   "instructor": "Desiree Ryan",
+   "building": "DMH",
+   "room": "DMH353",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "PSYC-191-03",
+   "code": "PSYC 191",
+   "section": "03",
+   "title": "The Psychology of Prejudice",
+   "instructor": "Arlene Asuncion",
+   "building": "DMH",
+   "room": "DMH164",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "PSYC-191-05",
+   "code": "PSYC 191",
+   "section": "05",
+   "title": "The Psychology of Prejudice",
+   "instructor": "Simone Lundquist",
+   "building": "DMH",
+   "room": "DMH353",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "CHEM-1A-01",
+   "code": "CHEM 1A",
+   "section": "01",
+   "title": "General Chemistry",
+   "instructor": "Melody Esfandiari",
+   "building": "SCI",
+   "room": "SCI142",
+   "days": [
+    "Mon",
+    "Wed",
+    "Fri"
+   ],
+   "start": 570,
+   "end": 620
+  },
+  {
+   "id": "CHEM-1A-03",
+   "code": "CHEM 1A",
+   "section": "03",
+   "title": "General Chemistry",
+   "instructor": "John Diniz",
+   "building": "MD",
+   "room": "MD101",
+   "days": [
+    "Mon",
+    "Wed",
+    "Fri"
+   ],
+   "start": 810,
+   "end": 860
+  },
+  {
+   "id": "CMPE-131-04",
+   "code": "CMPE 131",
+   "section": "04",
+   "title": "Software Engineering I",
+   "instructor": "Ishie Eswar",
+   "building": "CL",
+   "room": "CL324",
+   "days": [
+    "Wed"
+   ],
+   "start": 1080,
+   "end": 1245
+  },
+  {
+   "id": "CMPE-131-05",
+   "code": "CMPE 131",
+   "section": "05",
+   "title": "Software Engineering I",
+   "instructor": "Daphne Chen",
+   "building": "BBC",
+   "room": "BBC322",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "EE-30-01",
+   "code": "EE 30",
+   "section": "01",
+   "title": "Introduction to Programming Micro-Controllers for Electrical Engineering",
+   "instructor": "Dan Xiao",
+   "building": "ENG",
+   "room": "ENG345",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 720,
+   "end": 770
+  },
+  {
+   "id": "EE-30-14",
+   "code": "EE 30",
+   "section": "14",
+   "title": "Introduction to Programming Micro-Controllers for Electrical Engineering",
+   "instructor": "Dan Xiao",
+   "building": "ENG",
+   "room": "ENG337",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 990,
+   "end": 1040
+  },
+  {
+   "id": "KIN-69-01",
+   "code": "KIN 69",
+   "section": "01",
+   "title": "Stress Management: A Multidisciplinary Perspective",
+   "instructor": "Nicole Levine",
+   "building": "YUH",
+   "room": "YUH236",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "KIN-69-03",
+   "code": "KIN 69",
+   "section": "03",
+   "title": "Stress Management: A Multidisciplinary Perspective",
+   "instructor": "Karen Moreno",
+   "building": "YUH",
+   "room": "YUH128",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "KIN-69-04",
+   "code": "KIN 69",
+   "section": "04",
+   "title": "Stress Management: A Multidisciplinary Perspective",
+   "instructor": "Olivia Castillo",
+   "building": "YUH",
+   "room": "YUH236",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "PHYS-50-01",
+   "code": "PHYS 50",
+   "section": "01",
+   "title": "General Physics I: Mechanics",
+   "instructor": "Elaheh Sigari",
+   "building": "WSQ",
+   "room": "WSQ109",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "PHYS-50-02",
+   "code": "PHYS 50",
+   "section": "02",
+   "title": "General Physics I: Mechanics",
+   "instructor": "Nargis Adham",
+   "building": "SCI",
+   "room": "SCI258",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "BIOL-30-01",
+   "code": "BIOL 30",
+   "section": "01",
+   "title": "Principles of Biology I",
+   "instructor": "Mohamad Zoabi",
+   "building": "SCI",
+   "room": "SCI142",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "BIOL-30-02",
+   "code": "BIOL 30",
+   "section": "02",
+   "title": "Principles of Biology I",
+   "instructor": "Katherine Wilkinson",
+   "building": "WSQ",
+   "room": "WSQ109",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "BIOL-30-03",
+   "code": "BIOL 30",
+   "section": "03",
+   "title": "Principles of Biology I",
+   "instructor": "Bahar Meshkat",
+   "building": "SCI",
+   "room": "SCI142",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "CMPE-70-02",
+   "code": "CMPE 70",
+   "section": "02",
+   "title": "Assembly Language Programming",
+   "instructor": "Michael Lam",
+   "building": "ENG",
+   "room": "ENG325",
+   "days": [
+    "Wed"
+   ],
+   "start": 1080,
+   "end": 1245
+  },
+  {
+   "id": "CMPE-70-04",
+   "code": "CMPE 70",
+   "section": "04",
+   "title": "Assembly Language Programming",
+   "instructor": "Charan Bhaskar",
+   "building": "ENG",
+   "room": "ENG325",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "CMPE-70-06",
+   "code": "CMPE 70",
+   "section": "06",
+   "title": "Assembly Language Programming",
+   "instructor": "Faramarz Mortezaie",
+   "building": "BBC",
+   "room": "BBC201",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "KIN-70-01",
+   "code": "KIN 70",
+   "section": "01",
+   "title": "Introduction to Kinesiology",
+   "instructor": "Jessica Chin",
+   "building": "DMH",
+   "room": "DMH355",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "KIN-70-02",
+   "code": "KIN 70",
+   "section": "02",
+   "title": "Introduction to Kinesiology",
+   "instructor": "Jessica Chin",
+   "building": "DMH",
+   "room": "DMH227",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "ME-130-01",
+   "code": "ME 130",
+   "section": "01",
+   "title": "Applied Engineering Analysis",
+   "instructor": "Eduardo Chan",
+   "building": "ENG",
+   "room": "ENG329",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "ME-130-02",
+   "code": "ME 130",
+   "section": "02",
+   "title": "Applied Engineering Analysis",
+   "instructor": "Eveline Bellegarda",
+   "building": "ENG",
+   "room": "ENG343",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "BIOL-10-01",
+   "code": "BIOL 10",
+   "section": "01",
+   "title": "The Living World",
+   "instructor": "Allison Harness",
+   "building": "SCI",
+   "room": "SCI164",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "BIOL-10-03",
+   "code": "BIOL 10",
+   "section": "03",
+   "title": "The Living World",
+   "instructor": "Allison Harness",
+   "building": "SCI",
+   "room": "SCI164",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "BIOL-31-01",
+   "code": "BIOL 31",
+   "section": "01",
+   "title": "Principles of Biology II",
+   "instructor": "Inez Yuwanita",
+   "building": "WSQ",
+   "room": "WSQ109",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "BIOL-31-02",
+   "code": "BIOL 31",
+   "section": "02",
+   "title": "Principles of Biology II",
+   "instructor": "Inez Yuwanita",
+   "building": "SCI",
+   "room": "SCI164",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "BIOL-65-01",
+   "code": "BIOL 65",
+   "section": "01",
+   "title": "Human Anatomy",
+   "instructor": "Karen Moody",
+   "building": "WSQ",
+   "room": "WSQ109",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "BIOL-65-02",
+   "code": "BIOL 65",
+   "section": "02",
+   "title": "Human Anatomy",
+   "instructor": "Gustavo Aldama",
+   "building": "WSQ",
+   "room": "WSQ109",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 450,
+   "end": 525
+  },
+  {
+   "id": "CHEM-30A-01",
+   "code": "CHEM 30A",
+   "section": "01",
+   "title": "Introductory Chemistry",
+   "instructor": "Kala Padmanabhan",
+   "building": "MD",
+   "room": "MD101",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 990,
+   "end": 1065
+  },
+  {
+   "id": "CHEM-30A-02",
+   "code": "CHEM 30A",
+   "section": "02",
+   "title": "Introductory Chemistry",
+   "instructor": "Kala Padmanabhan",
+   "building": "MD",
+   "room": "MD101",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 990,
+   "end": 1065
+  },
+  {
+   "id": "CHEM-112A-01",
+   "code": "CHEM 112A",
+   "section": "01",
+   "title": "Organic Chemistry",
+   "instructor": "Arturo Leon Sandoval",
+   "building": "YUH",
+   "room": "YUH124",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "CHEM-112A-02",
+   "code": "CHEM 112A",
+   "section": "02",
+   "title": "Organic Chemistry",
+   "instructor": "Laura Miller Conrad",
+   "building": "DH",
+   "room": "DH135",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "CMPE-126-01",
+   "code": "CMPE 126",
+   "section": "01",
+   "title": "Algorithms and Data Structure Design",
+   "instructor": "Michael Fu",
+   "building": "MH",
+   "room": "MH324",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "CMPE-126-02",
+   "code": "CMPE 126",
+   "section": "02",
+   "title": "Algorithms and Data Structure Design",
+   "instructor": "Pouya Ostovari",
+   "building": "ENG",
+   "room": "ENG329",
+   "days": [
+    "Tue"
+   ],
+   "start": 1080,
+   "end": 1245
+  },
+  {
+   "id": "CMPE-172-01",
+   "code": "CMPE 172",
+   "section": "01",
+   "title": "Large Scale Systems",
+   "instructor": "Gopinath Vinodh",
+   "building": "SCI",
+   "room": "SCI253",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 900,
+   "end": 975
+  },
+  {
+   "id": "CMPE-172-02",
+   "code": "CMPE 172",
+   "section": "02",
+   "title": "Large Scale Systems",
+   "instructor": "Balaji Venkatraman",
+   "building": "ENG",
+   "room": "ENG329",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 450,
+   "end": 525
+  },
+  {
+   "id": "COMM-74-01",
+   "code": "COMM 74",
+   "section": "01",
+   "title": "Intercultural Communication and Critical Thinking",
+   "instructor": "Leigh Via",
+   "building": "HGH",
+   "room": "HGH120",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "COMM-74-02",
+   "code": "COMM 74",
+   "section": "02",
+   "title": "Intercultural Communication and Critical Thinking",
+   "instructor": "Kendall Ward",
+   "building": "HGH",
+   "room": "HGH219",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "EE-102-01",
+   "code": "EE 102",
+   "section": "01",
+   "title": "Probability and Statistics in Electrical",
+   "instructor": "Juzi Zhao",
+   "building": "ENG",
+   "room": "ENG340",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "EE-102-02",
+   "code": "EE 102",
+   "section": "02",
+   "title": "Probability and Statistics in Electrical",
+   "instructor": "Juzi Zhao",
+   "building": "ENG",
+   "room": "ENG333",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "EE-106-01",
+   "code": "EE 106",
+   "section": "01",
+   "title": "Fundamentals of Mechatronics Engineering",
+   "instructor": "Winncy Du",
+   "building": "ENG",
+   "room": "ENG135",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "EE-106-02",
+   "code": "EE 106",
+   "section": "02",
+   "title": "Fundamentals of Mechatronics Engineering",
+   "instructor": "Winncy Du",
+   "building": "ENG",
+   "room": "ENG135",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "EE-112-01",
+   "code": "EE 112",
+   "section": "01",
+   "title": "Introduction to Signal Processing",
+   "instructor": "Essam Marouf",
+   "building": "ENG",
+   "room": "ENG345",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "EE-112-02",
+   "code": "EE 112",
+   "section": "02",
+   "title": "Introduction to Signal Processing",
+   "instructor": "Essam Marouf",
+   "building": "WSQ",
+   "room": "WSQ109",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "KIN-8-01",
+   "code": "KIN 8",
+   "section": "01",
+   "title": "Skin and SCUBA Diving",
+   "instructor": "Kelsea Rossow",
+   "building": "SPXE",
+   "room": "SPXE160",
+   "days": [
+    "Wed"
+   ],
+   "start": 1080,
+   "end": 1230
+  },
+  {
+   "id": "KIN-8-03",
+   "code": "KIN 8",
+   "section": "03",
+   "title": "Skin and SCUBA Diving",
+   "instructor": "Kelsea Rossow",
+   "building": "SPXE",
+   "room": "SPXE160",
+   "days": [
+    "Thu"
+   ],
+   "start": 1080,
+   "end": 1230
+  },
+  {
+   "id": "KIN-101-01",
+   "code": "KIN 101",
+   "section": "01",
+   "title": "Sport in America",
+   "instructor": "Matt Crockett",
+   "building": "SPXE",
+   "room": "SPXE160",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "KIN-101-02",
+   "code": "KIN 101",
+   "section": "02",
+   "title": "Sport in America",
+   "instructor": "Matt Crockett",
+   "building": "SPXE",
+   "room": "SPXE160",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "ME-106-01",
+   "code": "ME 106",
+   "section": "01",
+   "title": "Fundamentals of Mechatronics Engineering",
+   "instructor": "Winncy Du",
+   "building": "ENG",
+   "room": "ENG135",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 540,
+   "end": 615
+  },
+  {
+   "id": "ME-106-02",
+   "code": "ME 106",
+   "section": "02",
+   "title": "Fundamentals of Mechatronics Engineering",
+   "instructor": "Winncy Du",
+   "building": "ENG",
+   "room": "ENG135",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "ME-110-01",
+   "code": "ME 110",
+   "section": "01",
+   "title": "Manufacturing Processes",
+   "instructor": "Samuel Kidane",
+   "building": "ENG",
+   "room": "ENG343",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 720,
+   "end": 795
+  },
+  {
+   "id": "ME-110-02",
+   "code": "ME 110",
+   "section": "02",
+   "title": "Manufacturing Processes",
+   "instructor": "Samuel Kidane",
+   "building": "ENG",
+   "room": "ENG343",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  },
+  {
+   "id": "PHYS-52-01",
+   "code": "PHYS 52",
+   "section": "01",
+   "title": "General Physics III: Waves, Light, Heat",
+   "instructor": "Azadeh Shahid Faylienejad",
+   "building": "SCI",
+   "room": "SCI164",
+   "days": [
+    "Mon",
+    "Wed"
+   ],
+   "start": 810,
+   "end": 885
+  },
+  {
+   "id": "PHYS-52-02",
+   "code": "PHYS 52",
+   "section": "02",
+   "title": "General Physics III: Waves, Light, Heat",
+   "instructor": "Azadeh Shahid Faylienejad",
+   "building": "SCI",
+   "room": "SCI164",
+   "days": [
+    "Tue",
+    "Thu"
+   ],
+   "start": 630,
+   "end": 705
+  }
+ ]
+}

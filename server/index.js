@@ -5,7 +5,8 @@ const jwt = require("jsonwebtoken");
 const { MongoClient } = require("mongodb");
 const { v4: uuidv4 } = require("uuid");
 require("dotenv").config();
-const { publicProfile, hoursOverlap, cleanProfile } = require("./lib");
+const { ownProfile, cleanProfile } = require("./lib");
+const { personView, rankPeople } = require("../shared/schedule.mjs");
 
 // Builds the API around a database handle, so tests can pass in their own.
 function createApp(db, { jwtSecret, clientOrigin } = {}) {
@@ -13,6 +14,23 @@ function createApp(db, { jwtSecret, clientOrigin } = {}) {
   const users = db.collection("users");
   const swipes = db.collection("swipes");
   const messages = db.collection("messages");
+  // The class schedule and the registrar-style roster (who's enrolled in
+  // what). Both are loaded by scripts/seed.mjs.
+  const sectionsCol = db.collection("sections");
+  const roster = db.collection("roster");
+
+  const sectionsFor = async (ids = []) => {
+    const found = await sectionsCol.find({ id: { $in: ids } }, { projection: { _id: 0 } }).toArray();
+    return ids.map((id) => found.find((s) => s.id === id)).filter(Boolean);
+  };
+  const me = async (userId) => {
+    const user = await users.findOne({ user_id: userId });
+    return { user, sections: await sectionsFor(user?.section_ids) };
+  };
+  const viewOf = async (userId, other) => {
+    const { user, sections } = await me(userId);
+    return personView(other, await sectionsFor(other.section_ids), sections, user.interests);
+  };
 
   const app = express();
   app.use(cors(clientOrigin ? { origin: clientOrigin } : undefined));
@@ -63,19 +81,27 @@ function createApp(db, { jwtSecret, clientOrigin } = {}) {
         return res
           .status(400)
           .json({ error: "Use at least 8 characters for the password" });
-      const { profile, error } = cleanProfile(req.body);
-      if (error) return res.status(400).json({ error });
       if (await users.findOne({ email }))
         return res
           .status(409)
           .json({ error: "That email already has an account" });
 
+      // If the student is on the roster, their name and classes are already
+      // known, so onboarding starts filled in.
+      // shortcut: no email verification, so anyone can claim a roster email; add a confirmation link before real use.
+      const enrolled = await roster.findOne({ email });
       const user_id = uuidv4();
       await users.insertOne({
         user_id,
         email,
         password_hash: await bcrypt.hash(password, 10),
-        ...profile,
+        first_name: enrolled?.first_name || "",
+        dob: enrolled?.dob || "",
+        major: enrolled?.major || "",
+        section_ids: enrolled?.section_ids || [],
+        interests: [],
+        about: "",
+        from_roster: Boolean(enrolled),
       });
       res.status(201).json({ token: signToken(user_id), userId: user_id });
     }),
@@ -105,42 +131,52 @@ function createApp(db, { jwtSecret, clientOrigin } = {}) {
   app.get(
     "/me",
     requireAuth,
-    handle(async (req, res) =>
-      res.json(publicProfile(await users.findOne({ user_id: req.userId }))),
-    ),
+    handle(async (req, res) => {
+      const { user, sections } = await me(req.userId);
+      if (!user) return res.status(401).json({ error: "Please log in again" });
+      res.json(ownProfile(user, sections));
+    }),
   );
 
   app.put(
     "/me",
     requireAuth,
     handle(async (req, res) => {
-      const { profile, error } = cleanProfile(req.body);
+      const known = new Set(await sectionsCol.distinct("id"));
+      const { profile, error } = cleanProfile(req.body, known);
       if (error) return res.status(400).json({ error });
       // Only profile fields: email and password can't be overwritten from here.
       await users.updateOne({ user_id: req.userId }, { $set: profile });
-      res.json(publicProfile(await users.findOne({ user_id: req.userId })));
+      const { user, sections } = await me(req.userId);
+      res.json(ownProfile(user, sections));
     }),
   );
 
-  // People in the same building whose hours overlap yours, minus anyone you've
-  // already swiped on. The client ranks them by shared hobbies and major.
+  // The class schedule, for picking classes during onboarding.
+  app.get(
+    "/classes",
+    handle(async (req, res) =>
+      res.json(await sectionsCol.find({}, { projection: { _id: 0 } }).sort({ code: 1, section: 1 }).toArray()),
+    ),
+  );
+
+  // Everyone who'll be on campus with free time when you are, or who takes one
+  // of your courses, best first, minus anyone you've already swiped on.
   app.get(
     "/people",
     requireAuth,
     handle(async (req, res) => {
-      const me = await users.findOne({ user_id: req.userId });
+      const { user, sections } = await me(req.userId);
       const seen = await swipes.distinct("to", { from: req.userId });
-      const found = await users
-        .find({
-          building: me.building,
-          user_id: { $nin: [req.userId, ...seen] },
-        })
+      const others = await users
+        .find({ user_id: { $nin: [req.userId, ...seen] }, "section_ids.0": { $exists: true } })
         .toArray();
-      res.json(
-        found
-          .filter((u) => hoursOverlap(me.hours, u.hours) > 0)
-          .map(publicProfile),
+      const all = await sectionsCol.find({}, { projection: { _id: 0 } }).toArray();
+      const byId = new Map(all.map((s) => [s.id, s]));
+      const views = others.map((o) =>
+        personView(o, o.section_ids.map((id) => byId.get(id)).filter(Boolean), sections, user.interests),
       );
+      res.json(rankPeople(views).slice(0, 50));
     }),
   );
 
@@ -161,7 +197,7 @@ function createApp(db, { jwtSecret, clientOrigin } = {}) {
       res.json({
         matched,
         person: matched
-          ? publicProfile(await users.findOne({ user_id: to }))
+          ? await viewOf(req.userId, await users.findOne({ user_id: to }))
           : null,
       });
     }),
@@ -181,7 +217,7 @@ function createApp(db, { jwtSecret, clientOrigin } = {}) {
         from: { $in: liked },
       });
       const found = await users.find({ user_id: { $in: likedBack } }).toArray();
-      res.json(found.map(publicProfile));
+      res.json(await Promise.all(found.map((u) => viewOf(req.userId, u))));
     }),
   );
 
@@ -223,7 +259,7 @@ function createApp(db, { jwtSecret, clientOrigin } = {}) {
           .status(403)
           .json({ error: "You can only chat with matches" });
       const message = { from: req.userId, to: other, text, at: new Date() };
-      await messages.insertOne(message);
+      await messages.insertOne({ ...message });
       res.status(201).json(message);
     }),
   );
@@ -237,6 +273,8 @@ async function createIndexes(db) {
   await db
     .collection("swipes")
     .createIndex({ from: 1, to: 1 }, { unique: true });
+  await db.collection("sections").createIndex({ id: 1 }, { unique: true });
+  await db.collection("roster").createIndex({ email: 1 }, { unique: true });
 }
 
 if (require.main === module) {

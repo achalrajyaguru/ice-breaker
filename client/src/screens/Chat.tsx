@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Message, Profile } from '../api/types'
+import type { Me, Message, Person } from '../api/types'
 import { api } from '../api'
-import { formatHours } from '../lib/match'
+import { formatSlot } from '../lib/format'
 
-export function Chat({ me, person, onBack }: { me: Profile; person: Profile; onBack: () => void }) {
+export function Chat({ me, person, onBack }: { me: Me; person: Person; onBack: () => void }) {
   const [messages, setMessages] = useState<Message[]>([])
   const [text, setText] = useState('')
   const [error, setError] = useState('')
@@ -27,9 +27,9 @@ export function Chat({ me, person, onBack }: { me: Profile; person: Profile; onB
     end.current?.scrollIntoView?.({ block: 'end' })
   }, [messages.length])
 
-  const send = async (e: React.FormEvent) => {
-    e.preventDefault()
-    const t = text.trim()
+  const send = async (e?: React.FormEvent, preset?: string) => {
+    e?.preventDefault()
+    const t = (preset ?? text).trim()
     if (!t) return
     setText('')
     try {
@@ -46,11 +46,32 @@ export function Chat({ me, person, onBack }: { me: Profile; person: Profile; onB
         <button className="link back" onClick={onBack} aria-label="Back to your people">←</button>
         <div>
           <p className="marker chat-name">{person.first_name}</p>
-          <p className="chat-meta">{person.major} · {formatHours(person.hours)}</p>
+          <p className="chat-meta">{[person.major, person.free[0] && `free ${formatSlot(person.free[0])}`].filter(Boolean).join(' · ')}</p>
         </div>
       </header>
       <div className="thread" aria-live="polite">
-        {messages.length === 0 && <p className="thread-hint">Say where you are. Ice breakers work best in person.</p>}
+        {messages.length === 0 && (
+          <div className="thread-hint">
+            <p>Ice breakers work best in person. Suggest a time you're both already on campus:</p>
+            <div className="try-list">
+              {person.free.slice(0, 3).map((s) => (
+                <button key={s.day + s.start} type="button" className="chip-btn" onClick={() => send(undefined, `Hey! Want to grab coffee ${formatSlot(s)}?`)}>
+                  Coffee {formatSlot(s)}?
+                </button>
+              ))}
+              {person.shared_classes[0] && (
+                <button type="button" className="chip-btn" onClick={() => send(undefined, `Hey! Want to sit together in ${person.shared_classes[0].code}?`)}>
+                  Sit together in {person.shared_classes[0].code}?
+                </button>
+              )}
+              {person.same_course[0] && (
+                <button type="button" className="chip-btn" onClick={() => send(undefined, `Hey! Want to study for ${person.same_course[0].code} together?`)}>
+                  Study {person.same_course[0].code} together?
+                </button>
+              )}
+            </div>
+          </div>
+        )}
         {messages.map((m, i) => (
           <p key={i} className={`bubble ${m.from === me.user_id ? 'mine' : 'theirs'}`}>{m.text}</p>
         ))}

@@ -1,4 +1,4 @@
-import type { Api, Message, NewProfile, Profile, SwipeResult } from './types'
+import type { Api, Me, Message, Person, Section } from './types'
 
 // Talks to the Express server in /server. Used when VITE_API_URL is set.
 const TOKEN = 'icebreaker-token'
@@ -13,9 +13,10 @@ export function createHttpApi(base: string): Api {
   }
 
   async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
+    const t = token()
     const res = await fetch(base.replace(/\/$/, '') + path, {
       method,
-      headers: { 'content-type': 'application/json', ...(token() && { authorization: `Bearer ${token()}` }) },
+      headers: { 'content-type': 'application/json', ...(t && { authorization: `Bearer ${t}` }) },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
     const data = await res.json().catch(() => ({}))
@@ -24,9 +25,8 @@ export function createHttpApi(base: string): Api {
   }
 
   const keep = async (p: Promise<{ token: string }>) => {
-    const { token: t } = await p
-    localStorage.setItem(TOKEN, t)
-    return call<Profile>('GET', '/me')
+    localStorage.setItem(TOKEN, (await p).token)
+    return call<Me>('GET', '/me')
   }
 
   return {
@@ -34,21 +34,20 @@ export function createHttpApi(base: string): Api {
     async me() {
       if (!token()) return null
       try {
-        return await call<Profile>('GET', '/me')
+        return await call<Me>('GET', '/me')
       } catch {
         return null
       }
     },
-    signup: (profile: NewProfile, login) => keep(call('POST', '/signup', { ...profile, ...login })),
+    signup: (email, password) => keep(call('POST', '/signup', { email, password })),
     login: (email, password) => keep(call('POST', '/login', { email, password })),
-    updateMe: (profile) => call('PUT', '/me', profile),
-    people: () => call('GET', '/people'),
-    swipe: (userId, liked) => call<SwipeResult>('POST', '/swipe', { userId, liked }),
-    matches: () => call('GET', '/matches'),
+    logout: () => localStorage.removeItem(TOKEN),
+    updateMe: (profile) => call<Me>('PUT', '/me', profile),
+    classes: () => call<Section[]>('GET', '/classes'),
+    people: () => call<Person[]>('GET', '/people'),
+    swipe: (userId, liked) => call('POST', '/swipe', { userId, liked }),
+    matches: () => call<Person[]>('GET', '/matches'),
     messages: (userId) => call<Message[]>('GET', `/messages/${userId}`),
     send: (userId, text) => call<Message>('POST', `/messages/${userId}`, { text }),
-    logout() {
-      localStorage.removeItem(TOKEN)
-    },
   }
 }

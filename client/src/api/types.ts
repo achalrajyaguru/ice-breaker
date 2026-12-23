@@ -1,16 +1,61 @@
-export type Building = 'engineering' | 'science'
+export type Day = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri'
 
-export interface Profile {
-  user_id: string
-  first_name: string
-  major: string
-  hobbies: string[]
-  about: string
-  building: Building
-  hours: [number, number] // [start, end) on a 24h clock
+export interface Section {
+  id: string
+  code: string
+  section: string
+  title: string
+  instructor: string
+  building: string
+  room: string
+  days: Day[]
+  start: number // minutes after midnight
+  end: number
 }
 
-export type NewProfile = Omit<Profile, 'user_id'>
+export interface Slot {
+  day: Day
+  start: number
+  end: number
+}
+
+// You, as you see yourself.
+export interface Me {
+  user_id: string
+  email: string
+  first_name: string
+  dob: string
+  age: number | null
+  major: string
+  interests: string[]
+  about: string
+  from_roster: boolean
+  onboarded: boolean
+  classes: Section[]
+}
+
+// Someone else. Their timetable never reaches you, only how it lines up with yours.
+export interface Person {
+  user_id: string
+  first_name: string
+  age: number | null
+  major: string
+  interests: string[]
+  about: string
+  free: Slot[]
+  shared_classes: { code: string; title: string }[]
+  same_course: { code: string; title: string; instructor: string }[]
+  shared_interests: string[]
+}
+
+export interface ProfileInput {
+  first_name: string
+  dob: string
+  major: string
+  interests: string[]
+  about: string
+  section_ids: string[]
+}
 
 export interface Message {
   from: string
@@ -19,27 +64,17 @@ export interface Message {
   at: string
 }
 
-export interface SwipeResult {
-  matched: boolean
-  person: Profile | null
-}
-
-// Both backends (the in-browser demo and the Express server) implement this.
 export interface Api {
   readonly demo: boolean
-  me(): Promise<Profile | null>
-  signup(profile: NewProfile, login?: { email: string; password: string }): Promise<Profile>
-  login(email: string, password: string): Promise<Profile>
-  updateMe(profile: NewProfile): Promise<Profile>
-  people(): Promise<Profile[]>
-  swipe(userId: string, liked: boolean): Promise<SwipeResult>
-  matches(): Promise<Profile[]>
+  me(): Promise<Me | null>
+  signup(email: string, password: string): Promise<Me>
+  login(email: string, password: string): Promise<Me>
+  logout(): void
+  updateMe(profile: ProfileInput): Promise<Me>
+  classes(): Promise<Section[]>
+  people(): Promise<Person[]>
+  swipe(userId: string, liked: boolean): Promise<{ matched: boolean; person: Person | null }>
+  matches(): Promise<Person[]>
   messages(userId: string): Promise<Message[]>
   send(userId: string, text: string): Promise<Message>
-  logout(): void
-}
-
-export const BUILDINGS: Record<Building, string> = {
-  engineering: 'Engineering Building',
-  science: 'Science Building',
 }

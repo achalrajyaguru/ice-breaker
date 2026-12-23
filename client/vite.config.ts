@@ -5,5 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: '/ice-breaker/',
   plugins: [react()],
+  // The schedule maths and catalog live in ../shared, next to the server.
+  server: { fs: { allow: ['..'] } },
   test: { environment: 'jsdom', setupFiles: ['src/__tests__/setup.ts'] },
 })
