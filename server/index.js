@@ -7,8 +7,12 @@ const cors = require("cors");
 const bcrypt = require("bcrypt");
 require("dotenv").config();
 
-const uri =
-  "mongodb+srv://rajyaguruachal:i9rHDTXWc5PWXW5n@cluster0.3somj1u.mongodb.net/test";
+const uri = process.env.MONGODB_URI;
+if (!uri) {
+  // Never hard-code this: it holds the database password.
+  console.error("Set MONGODB_URI in server/.env (see .env.example)");
+  process.exit(1);
+}
 
 const app = express();
 app.use(cors());
