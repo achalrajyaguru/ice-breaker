@@ -1,44 +1,51 @@
 import type { ReactNode } from 'react'
-import type { Profile } from '../api/types'
-import { BUILDINGS } from '../api/types'
-import { formatHours } from '../lib/match'
 
 interface Props {
-  person: Pick<Profile, 'first_name' | 'major' | 'hobbies' | 'building' | 'hours' | 'about'>
-  shared?: string[] // hobbies to circle in red marker
+  name: string
+  age?: number | null
+  major?: string
+  interests?: string[]
+  circled?: string[] // interests to circle in red marker
+  about?: string
   size?: 'full' | 'small'
-  children?: ReactNode // replaces the name line, e.g. with an input
+  nameSlot?: ReactNode // replaces the name, e.g. with an input
+  children?: ReactNode // extra notes under the scrawl, e.g. free time together
 }
 
-// The red "HELLO my name is" sticker every profile is drawn as.
-export function NameTag({ person, shared = [], size = 'full', children }: Props) {
-  const isShared = (h: string) => shared.some((s) => s.toLowerCase() === h.toLowerCase())
+// The red "HELLO my name is" sticker every student is drawn as.
+export function NameTag({ name, age, major, interests = [], circled = [], about, size = 'full', nameSlot, children }: Props) {
+  const isCircled = (h: string) => circled.some((c) => c.toLowerCase() === h.toLowerCase())
   return (
-    <article className={`tag tag-${size}`} aria-label={`${person.first_name || 'Your'} name tag`}>
+    <article className={`tag tag-${size}`} aria-label={`${name || 'Your'} name tag`}>
       <header className="tag-head">
         <span className="tag-hello">HELLO</span>
         <span className="tag-sub">my name is</span>
       </header>
-      <div className="tag-name">{children ?? <span className="marker">{person.first_name}</span>}</div>
+      <div className="tag-name">
+        {nameSlot ?? <span className="marker">{name}</span>}
+        {size === 'full' && age ? <span className="tag-age">{age}</span> : null}
+      </div>
       {size === 'full' && (
-        <div className="tag-notes marker">
-          {person.major && <p>{person.major}</p>}
-          {person.hobbies.length > 0 && (
-            <p>
-              {person.hobbies.map((h, i) => (
-                <span key={h}>
-                  {i > 0 && ' · '}
-                  <span className={isShared(h) ? 'circled' : undefined}>{h}</span>
-                </span>
-              ))}
-            </p>
+        <div className="tag-body">
+          {(major || interests.length > 0) && (
+            <div className="tag-notes marker">
+              {major && <p>{major}</p>}
+              {interests.length > 0 && (
+                <p>
+                  {interests.map((h, i) => (
+                    <span key={h}>
+                      {i > 0 && ' · '}
+                      <span className={isCircled(h) ? 'circled' : undefined}>{h}</span>
+                    </span>
+                  ))}
+                </p>
+              )}
+            </div>
           )}
-          <p>
-            {BUILDINGS[person.building].replace(' Building', '')}, {formatHours(person.hours)}
-          </p>
+          {children}
+          {about && <p className="tag-about">{about}</p>}
         </div>
       )}
-      {size === 'full' && person.about && <p className="tag-about">{person.about}</p>}
       <footer className="tag-foot" />
     </article>
   )
